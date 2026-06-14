@@ -1,0 +1,23 @@
+{
+  "name": "gsc-landing-page-optimizer",
+  "version": "0.1.0",
+  "description": "A local-first Google Search Console MCP server for landing page optimization.",
+  "type": "module",
+  "bin": {
+    "gsc-mcp": "./src/cli.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "auth": "node src/cli.js auth",
+    "serve": "node src/cli.js serve",
+    "check": "node --check src/*.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

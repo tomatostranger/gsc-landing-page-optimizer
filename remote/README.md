@@ -5,7 +5,7 @@ The same Search Console tools as the local server, served as a **remote MCP serv
 ```
 Claude ──MCP (Streamable HTTP, Bearer token)──▶ Worker /mcp ──Google token──▶ Search Console API
    │                                              ▲
-   └──OAuth 2.1 (DCR or CIMD, PKCE)──▶ /authorize ─┴─▶ Google sign-in ─▶ /callback
+   └──OAuth 2.1 (DCR, PKCE)──▶ /authorize ─┴─▶ Google sign-in ─▶ /callback
 ```
 
 ## How it works

@@ -25,7 +25,9 @@ function getProvider(env) {
       authorizeEndpoint: "/authorize",
       tokenEndpoint: "/token",
       clientRegistrationEndpoint: "/register",
-      clientIdMetadataDocumentEnabled: true,
+      // Client ID Metadata Documents are off: the live Worker could not fetch Claude's document
+      // from claude.ai, so clients register through /register (dynamic client registration).
+      clientIdMetadataDocumentEnabled: false,
       resourceMetadata: {
         resource: `${base}/mcp`,
         authorization_servers: [base],

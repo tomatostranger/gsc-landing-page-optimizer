@@ -168,6 +168,7 @@ test("discovery: 401 challenge points at protected resource metadata", async () 
   const as = await (await fetchW("/.well-known/oauth-authorization-server")).json();
   assert.equal(as.registration_endpoint, `${BASE}/register`);
   assert.equal(as.authorization_endpoint, `${BASE}/authorize`);
+  assert.notEqual(as.client_id_metadata_document_supported, true, "clients must use /register");
 });
 
 test("full connect, MCP calls, refresh and Google revocation", async () => {

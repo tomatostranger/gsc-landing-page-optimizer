@@ -5,13 +5,16 @@
   "compatibility_date": "2026-12-01",
   // Lets the server fetch Client ID Metadata Documents safely (public addresses only).
   "compatibility_flags": ["global_fetch_strictly_public"],
+  // Serve on gsc.adsmcp.com. Needs the adsmcp.com zone in the same Cloudflare account;
+  // Cloudflare creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "gsc.adsmcp.com", "custom_domain": true }],
   "kv_namespaces": [
     // Create with: npx wrangler kv namespace create OAUTH_KV, then paste the id here.
     { "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
   ],
   "vars": {
     // The public origin of this Worker, no trailing slash. Google's redirect URI is PUBLIC_URL + /callback.
-    "PUBLIC_URL": "https://gsc-mcp.REPLACE.workers.dev",
+    "PUBLIC_URL": "https://gsc.adsmcp.com",
     // Comma-separated Google accounts allowed to sign in. Empty = any account your Google OAuth app accepts.
     "ALLOWED_GOOGLE_EMAILS": "",
     // Optional comma-separated allowlist of exact Search Console properties, e.g. sc-domain:example.com

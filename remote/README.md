@@ -42,7 +42,7 @@ npx wrangler kv namespace create OAUTH_KV   # paste the id into wrangler.jsonc
 
 In `wrangler.jsonc` set:
 
-- `PUBLIC_URL`: the Worker's public origin, for example `https://gsc-mcp.<your-subdomain>.workers.dev` or a custom domain. It must match the redirect URI host above.
+- `PUBLIC_URL`: the Worker's public origin. It is set to `https://gsc.adsmcp.com`, served through the `routes` custom domain, which needs the adsmcp.com zone in the same Cloudflare account. The Google redirect URI is then `https://gsc.adsmcp.com/callback`. To use a workers.dev address instead, remove `routes` and set `PUBLIC_URL` to it.
 - `ALLOWED_GOOGLE_EMAILS`: the Google accounts allowed to connect (comma-separated). Leave empty only if your Google OAuth app itself limits who can sign in.
 - `GSC_ALLOWED_SITES` (optional): exact Search Console properties to expose.
 - `GSC_ENABLE_WRITE_TOOLS` (optional): `"1"` adds `gsc_submit_sitemap` and asks Google for the read-write scope.

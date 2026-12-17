@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { loadConfig } from "./config.js";
 import { serveMcp } from "./mcp-server.js";
-import { runAuthFlow } from "./oauth.js";
+import { getAccessToken, runAuthFlow } from "./oauth.js";
 
 async function main() {
   const command = process.argv[2] ?? "serve";
@@ -13,6 +13,7 @@ async function main() {
   }
 
   if (command === "serve") {
+    config.getAccessToken = () => getAccessToken(config);
     await serveMcp(config);
     return;
   }

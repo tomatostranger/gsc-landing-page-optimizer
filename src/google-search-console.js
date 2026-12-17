@@ -1,5 +1,7 @@
-import { assertSiteAllowed, isSiteAllowed } from "./config.js";
-import { getAccessToken } from "./oauth.js";
+import { assertSiteAllowed, isSiteAllowed } from "./sites.js";
+
+// `config` must provide getAccessToken(): Promise<string>, allowedSites and enableWriteTools.
+// The local CLI reads a token file; the remote Worker passes the signed-in user's Google token.
 
 const WEBMASTERS_API = "https://www.googleapis.com/webmasters/v3";
 const URL_INSPECTION_API = "https://searchconsole.googleapis.com/v1";
@@ -82,7 +84,7 @@ function assertWriteEnabled(config) {
 }
 
 async function googleRequest(config, url, options = {}) {
-  const accessToken = await getAccessToken(config);
+  const accessToken = await config.getAccessToken();
   const response = await fetch(url, {
     method: options.method ?? "GET",
     headers: {

@@ -1,6 +1,6 @@
 {
   "name": "gsc-landing-page-optimizer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A local-first Google Search Console MCP server for landing page optimization.",
   "type": "module",
   "bin": {

@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gsc-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Lets the server fetch Client ID Metadata Documents safely (public addresses only).
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "kv_namespaces": [
+    // Create with: npx wrangler kv namespace create OAUTH_KV, then paste the id here.
+    { "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+  "vars": {
+    // The public origin of this Worker, no trailing slash. Google's redirect URI is PUBLIC_URL + /callback.
+    "PUBLIC_URL": "https://gsc-mcp.REPLACE.workers.dev",
+    // Comma-separated Google accounts allowed to sign in. Empty = any account your Google OAuth app accepts.
+    "ALLOWED_GOOGLE_EMAILS": "",
+    // Optional comma-separated allowlist of exact Search Console properties, e.g. sc-domain:example.com
+    "GSC_ALLOWED_SITES": "",
+    // "1" exposes gsc_submit_sitemap and asks Google for the read-write scope.
+    "GSC_ENABLE_WRITE_TOOLS": "0"
+  }
+  // Secrets (npx wrangler secret put NAME): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+  // and optionally CONSENT_SECRET (32+ random characters) to remember consent for 30 days.
+}

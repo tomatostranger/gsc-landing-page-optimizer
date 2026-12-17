@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { parseAllowedSites } from "./sites.js";
+
+export { assertSiteAllowed, isSiteAllowed } from "./sites.js";
 
 export const READONLY_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 export const READWRITE_SCOPE = "https://www.googleapis.com/auth/webmasters";
@@ -28,16 +31,6 @@ export function defaultTokenPath() {
 
 export function loadJsonFile(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
-}
-
-function parseAllowedSites(raw) {
-  if (!raw) {
-    return [];
-  }
-  return raw
-    .split(",")
-    .map((site) => site.trim())
-    .filter(Boolean);
 }
 
 function readGoogleCredentials(credentialsPath) {
@@ -83,15 +76,5 @@ export function assertCredentials(config) {
     throw new Error(
       "Missing Google OAuth credentials. Set GSC_CREDENTIALS_PATH or GSC_OAUTH_CLIENT_ID and GSC_OAUTH_CLIENT_SECRET."
     );
-  }
-}
-
-export function isSiteAllowed(config, siteUrl) {
-  return config.allowedSites.length === 0 || config.allowedSites.includes(siteUrl);
-}
-
-export function assertSiteAllowed(config, siteUrl) {
-  if (!isSiteAllowed(config, siteUrl)) {
-    throw new Error(`Site is not allowed by GSC_ALLOWED_SITES: ${siteUrl}`);
   }
 }

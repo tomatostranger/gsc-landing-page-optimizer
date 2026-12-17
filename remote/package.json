@@ -1,0 +1,19 @@
+{
+  "name": "gsc-mcp-remote",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Remote (Streamable HTTP + OAuth) Google Search Console MCP server on Cloudflare Workers.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  },
+  "license": "MIT"
+}

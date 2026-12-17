@@ -16,7 +16,8 @@ export function toolDefinitions(config) {
   const tools = [
     {
       name: "gsc_list_sites",
-      description: "List Search Console properties visible to the authenticated user, filtered by GSC_ALLOWED_SITES when configured.",
+      description: "List Search Console properties visible to the signed-in Google account, filtered by GSC_ALLOWED_SITES when configured.",
+      annotations: { readOnlyHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -25,7 +26,8 @@ export function toolDefinitions(config) {
     },
     {
       name: "gsc_search_analytics",
-      description: "Query Google Search Console search performance data.",
+      description: "Query Google Search Console search performance data (clicks, impressions, CTR, position) by query, page, country, device or date.",
+      annotations: { readOnlyHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -58,6 +60,7 @@ export function toolDefinitions(config) {
     {
       name: "gsc_url_inspect",
       description: "Inspect the Google index status for one URL.",
+      annotations: { readOnlyHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -72,6 +75,7 @@ export function toolDefinitions(config) {
     {
       name: "gsc_list_sitemaps",
       description: "List sitemaps for a Search Console property.",
+      annotations: { readOnlyHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -85,6 +89,7 @@ export function toolDefinitions(config) {
     {
       name: "gsc_get_sitemap",
       description: "Get metadata for one sitemap.",
+      annotations: { readOnlyHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -100,7 +105,8 @@ export function toolDefinitions(config) {
   if (config.enableWriteTools) {
     tools.push({
       name: "gsc_submit_sitemap",
-      description: "Submit a sitemap. Requires GSC_ENABLE_WRITE_TOOLS=1 and write-scope OAuth token.",
+      description: "Submit a sitemap. Only available when the server sets GSC_ENABLE_WRITE_TOOLS=1 and the token has the write scope.",
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         additionalProperties: false,

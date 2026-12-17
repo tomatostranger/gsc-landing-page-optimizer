@@ -6,6 +6,11 @@ The implementation intentionally avoids runtime npm dependencies. It speaks MCP 
 
 Use it to let an AI agent inspect Search Console query/page performance, identify pages with high impressions and low CTR, inspect indexing signals, and build landing page optimization workflows without sending OAuth tokens to a hosted third-party connector.
 
+## Local or remote
+
+- **Local (stdio):** the setup below. Tokens stay in a file on your machine.
+- **Remote connector:** [`remote/`](remote/README.md) runs the same tools on Cloudflare Workers with MCP Streamable HTTP and Google sign-in over OAuth, so you can add it to Claude by URL as a custom connector.
+
 ## Tools
 
 Read-only by default:
